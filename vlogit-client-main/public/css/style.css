@@ -1,0 +1,20 @@
+.square{
+    border-radius: 0px;
+
+}
+.jumbotron{
+    background-image: linear-gradient(to right,#007bff,#000);
+    color : #fff;
+}   
+.gradient-text {
+    background: linear-gradient(45deg, #1d3d6a, #25b1ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    display: inline-block;
+    font-size: xx-large;
+    font-weight: bold;
+  }
+  
+.pointer{
+    cursor: pointer;
+}

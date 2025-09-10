@@ -1,0 +1,72 @@
+const React = require('react');
+const {Button, Progress,Tooltip}= require('antd');
+const{ CloseCircleFilled }= require('@ant-design/icons')
+
+const AddLessonForm = ({
+    values,setValues,handleAddLesson,uploading,uploadButtonText,handleVideo,progress,handleVideoRemove
+})=>{
+    return (
+        <div className='container pt-3'>
+            <form onSubmit={handleAddLesson}>
+                <input 
+                    type="text" 
+                    className='form-control square' 
+                    onChange={e=>setValues({...values,title: e.target.value})}
+                    value={values.title}
+                    placeholder="Lesson Title"
+                    autoFocus
+                    required
+                />
+
+                <textarea 
+                    className='form-control mt-3' 
+                    col='7' 
+                    rows='7'
+                    onChange={e=>setValues({...values,content : e.target.value})}
+                    value={values.content}
+                    placeholder="Content of the Lesson"
+                    required
+                />
+
+                <div className="row">
+                    <div className="col-12">
+                        <label className='btn btn-dark btn-block text-left mt-3 w-100'>
+                        {uploadButtonText}
+                        <input onChange={handleVideo} type="file" accept="video/*" hidden required/>
+                        </label>
+
+                        {!uploading && values.video.Location &&(
+                            <Tooltip title="Remove">
+                                <span onClick={handleVideoRemove} className="pt-1">
+                                    <CloseCircleFilled 
+                                        className='text-danger d-flex justify-content-center pt-4 pointer'/>
+                                </span>
+                            </Tooltip>
+                        )}
+
+                        {progress > 0 &&(
+                            <Progress className='d-flex justify-content-center pt-2'
+                                percent={progress}
+                                steps={10}
+                            />
+                        )}
+                    </div>
+                    <div className="col-12 mt-3">
+                        <Button
+                        onClick={handleAddLesson}
+                        className="w-100"
+                        size='large'
+                        type='primary'
+                        loading={uploading}
+                        shape="round"
+                        >
+                        Save
+                        </Button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    );
+};
+
+module.exports=AddLessonForm;
